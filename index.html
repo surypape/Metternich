@@ -58,6 +58,7 @@
   .hflow{display:flex;align-items:center;justify-content:space-between;text-align:center;font-size:12px;line-height:1.5}
   .hflow span{background:#f3e6c4;border:1px solid #c9a96a;border-radius:6px;padding:6px 2px;flex:1;font-size:12px;white-space:nowrap}
   .hflow i{font-style:normal;color:#8a1010;font-weight:bold;padding:0 3px}
+  .hflow span span{background:none;border:0;padding:0;border-radius:0}
   .hweapons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .hw{background:#f3e6c4;border:2px solid #c9a96a;border-radius:6px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.35}
   .hw .hwi{font-size:26px;line-height:1.2}
@@ -76,6 +77,27 @@
   }
   /* 🎃 핼러윈 */
   .hwOnly{display:none} body.halloween .hwOnly{display:inline} body.halloween .hwHide{display:none}
+  /* 🎄 크리스마스 */
+  .xmOnly{display:none} body.christmas .xmOnly{display:inline} body.christmas .hwHide{display:none}
+  .hlist li.hwOnly,.hlist li.xmOnly,.hlist li.nyOnly{display:none}
+  /* 🎆 새해 */
+  .nyOnly{display:none} body.newyear .nyOnly{display:inline} body.newyear .hwHide{display:none}
+  body.newyear .hlist li.nyOnly{display:flex}
+  body.newyear{background:#0c0f2a}
+  body.newyear .ov{background:rgba(10,12,44,.5)}
+  body.newyear h1{color:#e8b820;text-shadow:3px 3px 0 #2a2a7a,0 0 16px rgba(255,220,100,.7)}
+  body.newyear .sub{color:#2a2a7a;font-weight:bold}
+  body.newyear .panel{border-color:#b8901a;box-shadow:0 10px 0 #0009,0 0 30px rgba(255,210,80,.45)}
+  body.newyear button{background:#2a3aa0;border-color:#10164a;box-shadow:0 4px 0 #10164a}
+  body.newyear button.sec{background:#b8901a;border-color:#5a4008;box-shadow:0 4px 0 #5a4008}
+  body.halloween .hlist li.hwOnly{display:flex}
+  body.christmas .hlist li.xmOnly{display:flex}
+  body.christmas{background:#0e1a2e}
+  body.christmas h1{color:#d42a2a;text-shadow:3px 3px 0 #1f6a2a,0 0 14px rgba(255,255,255,.7)}
+  body.christmas .sub{color:#1f6a2a;font-weight:bold}
+  body.christmas .panel{border-color:#1f6a2a;box-shadow:0 10px 0 #0009,0 0 30px rgba(255,255,255,.35)}
+  body.christmas button{background:#c41e1e;border-color:#5a0808;box-shadow:0 4px 0 #5a0808}
+  body.christmas button.sec{background:#1f6a2a;border-color:#0a3a12;box-shadow:0 4px 0 #0a3a12}
   body.halloween{background:#140a1e}
   body.halloween h1{color:#ff7a00;text-shadow:3px 3px 0 #3a1a5a,0 0 14px rgba(255,140,0,.6)}
   body.halloween .sub{color:#5a2a7a;font-weight:bold}
@@ -110,7 +132,7 @@
 <!-- 타이틀 -->
 <div class="ov show" id="ovTitle"><div class="panel">
   <h1>메테르니히!</h1>
-  <p class="sub">Metternich!<span class="hwOnly"> 🎃 Halloween Edition</span></p>
+  <p class="sub">Metternich!<span class="hwOnly"> 🎃 Halloween Edition</span><span class="xmOnly"> 🎄 Christmas Edition</span><span class="nyOnly"> 🎆 Happy New Year 2027</span></p>
   <p class="small"><span class="kb"><b>WASD / 방향키</b> 이동 · 공격은 자동 · <b>ESC/P</b> 일시정지 · <b>M</b> 음소거 · 레벨업 때 <b>1/2/3</b> 선택</span><span class="tc"><b>화면을 드래그</b>해서 이동 · 공격은 자동 · <b>⏸</b> 버튼으로 일시정지</span></p>
   <button id="btnStart">외교 시작<span class="kb"> (Enter)</span></button><br>
   <button class="sec" id="btnRankOpen">🏆 랭킹</button> <button class="sec" id="btnHelpOpen">📖 설명서</button>
@@ -176,7 +198,7 @@
     <section class="hbox">
       <h3>📈 진행</h3>
       <div class="hflow">
-        <span>🇫🇷<br>적 처치</span><i>→</i><span><span class="hwHide">💿<br>은화 획득</span><span class="hwOnly">🍬<br>캔디 획득</span></span><i>→</i><span>⬆️<br>레벨업</span><i>→</i><span>⚔️<br>무기 강화</span>
+        <span>🇫🇷<br>적 처치</span><i>→</i><span><span class="hwHide">💿<br>은화 획득</span><span class="hwOnly">🍬<br>캔디 획득</span><span class="xmOnly">🎄<br>오너먼트 획득</span><span class="nyOnly">🪙<br>복전 획득</span></span><i>→</i><span>⬆️<br>레벨업</span><i>→</i><span>⚔️<br>무기 강화</span>
       </div>
       <p class="hnote">무기는 최대 <b>Lv8</b>까지 강화돼요.</p>
     </section>
@@ -185,10 +207,10 @@
   <section class="hbox">
     <h3>⚔️ 무기</h3>
     <div class="hweapons">
-      <div class="hw"><div class="hwi">✒️</div><b>펜</b><small>가장 가까운 적에게 발사</small></div>
-      <div class="hw"><div class="hwi"><span class="hwHide">📜</span><img class="hwOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2732%27%20rx%3D%2726%27%20ry%3D%2729%27%20fill%3D%27%2382ff6e%27%20opacity%3D%27.25%27/%3E%3Cpath%20d%3D%27M14%2012%20L19%2015%20L24%2012%20L29%2015%20L34%2012%20L39%2015%20L44%2012%20L50%2015%20L50%2052%20L45%2049%20L40%2052%20L35%2049%20L30%2052%20L25%2049%20L20%2052%20L14%2049%20Z%27%20fill%3D%27%23d8b878%27%20stroke%3D%27%235a3a10%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2740%27%20r%3D%274%27%20fill%3D%27%236e4614%27%20opacity%3D%27.35%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2711%27%20rx%3D%2722%27%20ry%3D%274%27%20fill%3D%27%238a5a20%27%20stroke%3D%27%233a2008%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2753%27%20rx%3D%2722%27%20ry%3D%274%27%20fill%3D%27%238a5a20%27%20stroke%3D%27%233a2008%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2725%27%20rx%3D%2710%27%20ry%3D%274.5%27%20fill%3D%27none%27%20stroke%3D%27%232ec82e%27%20stroke-width%3D%272.2%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2725%27%20r%3D%272.3%27%20fill%3D%27%232ec82e%27/%3E%3Cpath%20d%3D%27M22%2034%20L27%2039%20L24%2044%20M32%2033%20L32%2045%20M28%2039%20L36%2039%20M42%2034%20L37%2038%20L42%2044%27%20fill%3D%27none%27%20stroke%3D%27%232ec82e%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"></div><b>외교문서</b><small>주변을 돌며 적을 밀어냄</small></div>
-      <div class="hw"><div class="hwi"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%273%203%2060%2058%27%3E%3Cpath%20d%3D%27M22%2042%20C34%2030%2056%2042%2052%2022%20C49%209%2030%2011%2034%2022%20C37%2031%2052%2025%2060%207%27%20fill%3D%27none%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%275.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20L22%2042%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%2713%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20L22%2042%27%20stroke%3D%27%239a6a3a%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M11%2053%20L19%2045%27%20stroke%3D%27%235a3410%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27butt%27%20stroke-dasharray%3D%272%202.5%27/%3E%3Ccircle%20cx%3D%2722.5%27%20cy%3D%2741.5%27%20r%3D%273.5%27%20fill%3D%27%23e8c34a%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E" alt="채찍" style="width:1em;height:1em;vertical-align:-0.1em"></div><b>채찍</b><small>바라보는 좌/우로 휘두름</small></div>
-      <div class="hw"><div class="hwi"><span class="hwHide">🎩</span><img class="hwOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2750%27%20rx%3D%2729%27%20ry%3D%277%27%20fill%3D%27%232a1238%27%20stroke%3D%27%23120818%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M16%2050%20Q24%2026%2052%206%20Q38%2028%2048%2050%20Z%27%20fill%3D%27%232a1238%27%20stroke%3D%27%23120818%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2741%27%20width%3D%2730%27%20height%3D%275%27%20fill%3D%27%23ff8a1a%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"></div><b>메테르니히의 모자</b><small>관통하며 갔다가 되돌아옴</small></div>
+      <div class="hw"><div class="hwi"><span class="hwHide">✒️</span><span class="hwOnly">✒️</span><img class="xmOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2734%27%20r%3D%2722%27%20fill%3D%27%23ffffff%27%20stroke%3D%27%237a9cc8%27%20stroke-width%3D%273%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2728%27%20r%3D%277%27%20fill%3D%27%23eaf3ff%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2742%27%20r%3D%275%27%20fill%3D%27%23cfe0f5%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2744%27%20r%3D%273%27%20fill%3D%27%23cfe0f5%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"><img class="nyOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20transform%3D%27rotate%2845%2032%2032%29%27%3E%3Crect%20x%3D%2724%27%20y%3D%2718%27%20width%3D%2716%27%20height%3D%2730%27%20rx%3D%273%27%20fill%3D%27%23d42a2a%27%20stroke%3D%27%236a0a0a%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2724%27%20y%3D%2728%27%20width%3D%2716%27%20height%3D%275%27%20fill%3D%27%23f2c230%27/%3E%3Cpath%20d%3D%27M24%2018%20L32%204%20L40%2018%20Z%27%20fill%3D%27%23f2c230%27%20stroke%3D%27%238a6a10%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M28%2048%20L32%2060%20L36%2048%20Z%27%20fill%3D%27%23ff8a1a%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273%27%20fill%3D%27%23ffd84a%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%276%27%20r%3D%272%27%20fill%3D%27%23ff7ad0%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2722%27%20r%3D%272%27%20fill%3D%27%234aa8ff%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"></div><b><span class="hwHide">펜</span><span class="hwOnly">펜</span><span class="xmOnly">눈뭉치</span><span class="nyOnly">폭죽</span></b><small>가장 가까운 적에게 발사</small></div>
+      <div class="hw"><div class="hwi"><span class="hwHide">📜</span><img class="xmOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%2710%27%20y%3D%2726%27%20width%3D%2744%27%20height%3D%2730%27%20rx%3D%273%27%20fill%3D%27%23d42a2a%27%20stroke%3D%27%237a0e0e%27%20stroke-width%3D%272.5%27/%3E%3Crect%20x%3D%277%27%20y%3D%2718%27%20width%3D%2750%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%23e84040%27%20stroke%3D%27%237a0e0e%27%20stroke-width%3D%272.5%27/%3E%3Crect%20x%3D%2728%27%20y%3D%2718%27%20width%3D%278%27%20height%3D%2738%27%20fill%3D%27%23f2c230%27/%3E%3Cpath%20d%3D%27M32%2018%20C22%204%2010%2012%2022%2018%20Z%20M32%2018%20C42%204%2054%2012%2042%2018%20Z%27%20fill%3D%27%23f2c230%27%20stroke%3D%27%23a07a10%27%20stroke-width%3D%272%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"><img class="nyOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M18%2024%20Q8%2050%2020%2058%20L44%2058%20Q56%2050%2046%2024%20Z%27%20fill%3D%27%23d42a6a%27%20stroke%3D%27%236a0a2a%27%20stroke-width%3D%272.5%27/%3E%3Cpath%20d%3D%27M20%2024%20Q24%2014%2032%2018%20Q40%2014%2044%2024%20Z%27%20fill%3D%27%23e84a8a%27%20stroke%3D%27%236a0a2a%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2718%27%20y%3D%2722%27%20width%3D%2728%27%20height%3D%275%27%20rx%3D%272%27%20fill%3D%27%23f2c230%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2742%27%20r%3D%279%27%20fill%3D%27%23f2c230%27%20stroke%3D%27%238a6a10%27%20stroke-width%3D%271.5%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2747%27%20font-size%3D%2712%27%20text-anchor%3D%27middle%27%20fill%3D%27%238a1010%27%20font-weight%3D%27bold%27%3E%E7%A6%8F%3C/text%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"><img class="hwOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2732%27%20rx%3D%2726%27%20ry%3D%2729%27%20fill%3D%27%2382ff6e%27%20opacity%3D%27.25%27/%3E%3Cpath%20d%3D%27M14%2012%20L19%2015%20L24%2012%20L29%2015%20L34%2012%20L39%2015%20L44%2012%20L50%2015%20L50%2052%20L45%2049%20L40%2052%20L35%2049%20L30%2052%20L25%2049%20L20%2052%20L14%2049%20Z%27%20fill%3D%27%23d8b878%27%20stroke%3D%27%235a3a10%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2740%27%20r%3D%274%27%20fill%3D%27%236e4614%27%20opacity%3D%27.35%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2711%27%20rx%3D%2722%27%20ry%3D%274%27%20fill%3D%27%238a5a20%27%20stroke%3D%27%233a2008%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2753%27%20rx%3D%2722%27%20ry%3D%274%27%20fill%3D%27%238a5a20%27%20stroke%3D%27%233a2008%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2725%27%20rx%3D%2710%27%20ry%3D%274.5%27%20fill%3D%27none%27%20stroke%3D%27%232ec82e%27%20stroke-width%3D%272.2%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2725%27%20r%3D%272.3%27%20fill%3D%27%232ec82e%27/%3E%3Cpath%20d%3D%27M22%2034%20L27%2039%20L24%2044%20M32%2033%20L32%2045%20M28%2039%20L36%2039%20M42%2034%20L37%2038%20L42%2044%27%20fill%3D%27none%27%20stroke%3D%27%232ec82e%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"></div><b><span class="hwHide">외교문서</span><span class="hwOnly">외교문서</span><span class="xmOnly">선물상자</span><span class="nyOnly">복주머니</span></b><small>주변을 돌며 적을 밀어냄</small></div>
+      <div class="hw"><div class="hwi"><img class="hwHide" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%273%203%2060%2058%27%3E%3Cpath%20d%3D%27M22%2042%20C34%2030%2056%2042%2052%2022%20C49%209%2030%2011%2034%2022%20C37%2031%2052%2025%2060%207%27%20fill%3D%27none%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%275.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20L22%2042%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%2713%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20L22%2042%27%20stroke%3D%27%239a6a3a%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M11%2053%20L19%2045%27%20stroke%3D%27%235a3410%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27butt%27%20stroke-dasharray%3D%272%202.5%27/%3E%3Ccircle%20cx%3D%2722.5%27%20cy%3D%2741.5%27%20r%3D%273.5%27%20fill%3D%27%23e8c34a%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"><img class="hwOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%273%203%2060%2058%27%3E%3Cpath%20d%3D%27M22%2042%20C34%2030%2056%2042%2052%2022%20C49%209%2030%2011%2034%2022%20C37%2031%2052%2025%2060%207%27%20fill%3D%27none%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%275.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20L22%2042%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%2713%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20L22%2042%27%20stroke%3D%27%239a6a3a%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M11%2053%20L19%2045%27%20stroke%3D%27%235a3410%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27butt%27%20stroke-dasharray%3D%272%202.5%27/%3E%3Ccircle%20cx%3D%2722.5%27%20cy%3D%2741.5%27%20r%3D%273.5%27%20fill%3D%27%23e8c34a%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"><img class="xmOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M22%2058%20L22%2022%20A12%2012%200%200%201%2046%2022%20L46%2028%27%20fill%3D%27none%27%20stroke%3D%27%237a0e0e%27%20stroke-width%3D%2713%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M22%2058%20L22%2022%20A12%2012%200%200%201%2046%2022%20L46%2028%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M22%2058%20L22%2022%20A12%2012%200%200%201%2046%2022%20L46%2028%27%20fill%3D%27none%27%20stroke%3D%27%23d42a2a%27%20stroke-width%3D%279%27%20stroke-dasharray%3D%275%206%27%20stroke-linecap%3D%27butt%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"><img class="nyOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M8%2056%20C20%2040%2010%2030%2024%2022%20C38%2014%2030%206%2056%208%27%20fill%3D%27none%27%20stroke%3D%27%23ff4a8a%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20C20%2040%2010%2030%2024%2022%20C38%2014%2030%206%2056%208%27%20fill%3D%27none%27%20stroke%3D%27%23ffd84a%27%20stroke-width%3D%276%27%20stroke-dasharray%3D%276%208%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2730%27%20width%3D%276%27%20height%3D%274%27%20fill%3D%27%234aa8ff%27%20transform%3D%27rotate%2830%2043%2032%29%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%276%27%20height%3D%274%27%20fill%3D%27%237ae07a%27%20transform%3D%27rotate%28-20%2017%2016%29%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2746%27%20width%3D%276%27%20height%3D%274%27%20fill%3D%27%23ff7ad0%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"></div><b><span class="hwHide">채찍</span><span class="hwOnly">채찍</span><span class="xmOnly">지팡이사탕 채찍</span><span class="nyOnly">꽃가루 리본</span></b><small>바라보는 좌/우로 휘두름</small></div>
+      <div class="hw"><div class="hwi"><span class="hwHide">🎩</span><img class="xmOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M12%2046%20Q20%2014%2040%2010%20Q56%2010%2054%2030%20L48%2030%20Q46%2020%2038%2022%20Q30%2026%2052%2046%20Z%27%20fill%3D%27%23d42a2a%27%20stroke%3D%27%237a0e0e%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%278%27%20y%3D%2742%27%20width%3D%2748%27%20height%3D%2712%27%20rx%3D%276%27%20fill%3D%27%23ffffff%27%20stroke%3D%27%23b8c8d8%27%20stroke-width%3D%272%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2733%27%20r%3D%277%27%20fill%3D%27%23ffffff%27%20stroke%3D%27%23b8c8d8%27%20stroke-width%3D%272%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"><img class="nyOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M14%2054%20L32%206%20L50%2054%20Z%27%20fill%3D%27%234a6aff%27%20stroke%3D%27%231a2a7a%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M20%2038%20L44%2038%20L46%2044%20L18%2044%20Z%27%20fill%3D%27%23ffd84a%27/%3E%3Cpath%20d%3D%27M26%2022%20L38%2022%20L40%2028%20L24%2028%20Z%27%20fill%3D%27%23ff4a8a%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%277%27%20r%3D%276%27%20fill%3D%27%23ffd84a%27%20stroke%3D%27%23a07a10%27%20stroke-width%3D%271.5%27/%3E%3Crect%20x%3D%2710%27%20y%3D%2752%27%20width%3D%2744%27%20height%3D%276%27%20rx%3D%273%27%20fill%3D%27%23ff4a8a%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"><img class="hwOnly" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2750%27%20rx%3D%2729%27%20ry%3D%277%27%20fill%3D%27%232a1238%27%20stroke%3D%27%23120818%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M16%2050%20Q24%2026%2052%206%20Q38%2028%2048%2050%20Z%27%20fill%3D%27%232a1238%27%20stroke%3D%27%23120818%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2741%27%20width%3D%2730%27%20height%3D%275%27%20fill%3D%27%23ff8a1a%27/%3E%3C/svg%3E" alt="" style="width:1em;height:1em;vertical-align:-0.1em"></div><b><span class="hwHide">메테르니히의 모자</span><span class="hwOnly">메테르니히의 모자</span><span class="xmOnly">메테르니히의 산타 모자</span><span class="nyOnly">메테르니히의 고깔모자</span></b><small>관통하며 갔다가 되돌아옴</small></div>
     </div>
   </section>
 
@@ -196,8 +218,8 @@
     <section class="hbox">
       <h3>🎁 아이템</h3>
       <ul class="hlist">
-        <li class="hwHide"><span class="hicon">🍰</span><b>자허토르테</b> 체력 회복</li><li class="hwOnly"><span class="hicon">🥧</span><b>호박파이</b> 체력 회복</li>
-        <li><span class="hicon">📋</span><b>비밀경찰 보고서</b> <span class="hwHide">은화</span><span class="hwOnly">캔디</span> 전부 회수</li>
+        <li class="hwHide"><span class="hicon">🍰</span><b>자허토르테</b> 체력 회복</li><li class="hwOnly"><span class="hicon">🥧</span><b>호박파이</b> 체력 회복</li><li class="xmOnly"><span class="hicon">🎂</span><b>크리스마스 케이크</b> 체력 회복</li><li class="nyOnly"><span class="hicon">🍲</span><b>떡국</b> 체력 회복 (한 살 더 먹음)</li>
+        <li><span class="hicon">📋</span><b>비밀경찰 보고서</b> <span class="hwHide">은화</span><span class="hwOnly">캔디</span><span class="xmOnly">오너먼트</span><span class="nyOnly">복전</span> 전부 회수</li>
       </ul>
     </section>
     <section class="hbox htip">
@@ -218,7 +240,7 @@
    설정 — 난이도/보스 등장 시간은 여기서 조절
    ========================================================= */
 const CONFIG = {
-  HALLOWEEN: false,        // 🎃 핼러윈 에디션 (11월 1일에 false 로 바꾸면 원래 게임)
+  SEASON: 'newyear',      // 시즌 에디션: '' = 원래 게임 / 'halloween' = 🎃 핼러윈 / 'christmas' = 🎄 크리스마스 / 'newyear' = 🎆 새해
   NEY_TIME: 150,          // 미셸 네 등장 (초)
   NAP_TIME: 330,          // 나폴레옹 등장 (초) — 네를 잡아야 나옴
   NEY_HP: 2000,
@@ -282,7 +304,9 @@ addEventListener('resize', resize);
 const rand=(a,b)=>a+Math.random()*(b-a), rint=(a,b)=>Math.floor(rand(a,b+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const HW=!!CONFIG.HALLOWEEN; if(HW) document.body.classList.add('halloween');
+const HW=CONFIG.SEASON==='halloween', XM=CONFIG.SEASON==='christmas', NY=CONFIG.SEASON==='newyear';
+if(HW) document.body.classList.add('halloween'); if(XM) document.body.classList.add('christmas'); if(NY) document.body.classList.add('newyear');
+document.title = '메테르니히!' + (HW?' 🎃 핼러윈 에디션':XM?' 🎄 크리스마스 에디션':NY?' 🎆 새해 에디션':'');
 resize();
 const TAU=Math.PI*2;
 
@@ -299,6 +323,16 @@ function audioInit(){
   if(HW){ // 🎃 메아리(에코): 음악에만 살짝
     const d=A.ctx.createDelay(1), fb=A.ctx.createGain(), wet=A.ctx.createGain(), lp=A.ctx.createBiquadFilter();
     d.delayTime.value=0.32; fb.gain.value=0.35; wet.gain.value=0.3; lp.type='lowpass'; lp.frequency.value=2200;
+    A.music.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.connect(A.master);
+  }
+  if(XM){ // 🎄 반짝이는 잔향
+    const d=A.ctx.createDelay(1), fb=A.ctx.createGain(), wet=A.ctx.createGain();
+    d.delayTime.value=0.22; fb.gain.value=0.25; wet.gain.value=0.22;
+    A.music.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(A.master);
+  }
+  if(false){ // 🎆 큰 홀 같은 잔향 (꺼둠)
+    const d=A.ctx.createDelay(1), fb=A.ctx.createGain(), wet=A.ctx.createGain(), lp=A.ctx.createBiquadFilter();
+    d.delayTime.value=0.18; fb.gain.value=0.3; wet.gain.value=0.2; lp.type='lowpass'; lp.frequency.value=3000;
     A.music.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.connect(A.master);
   }
   A.sfx = A.ctx.createGain(); A.sfx.gain.value = CONFIG.VOL.sfx; A.sfx.connect(A.master);
@@ -432,6 +466,40 @@ function hwBell(f,t,vol){   // 오르골 (반짝이는 종소리)
 function hwBass(f,t,d,vol){
   tone(f,t,d*1.05,'triangle',vol*1.2,A.music); tone(f/2,t,d*1.05,'sine',vol*0.8,A.music); tone(f*2,t,d*0.8,'sine',vol*0.25,A.music);
 }
+// 🎆 새해 악기
+function nyBrass(f,t,d,vol){   // 금관(트럼펫): 소리가 열리면서 밝아짐
+  const o=A.ctx.createOscillator(), o2=A.ctx.createOscillator(), g=A.ctx.createGain(), lp=A.ctx.createBiquadFilter();
+  o.type='sawtooth'; o2.type='square'; o.frequency.value=f; o2.frequency.value=f; o2.detune.value=5;
+  lp.type='lowpass'; lp.frequency.setValueAtTime(500,t); lp.frequency.linearRampToValueAtTime(2600,t+0.06); lp.frequency.setValueAtTime(2200,t+Math.max(0.07,d*0.6));
+  const g2=A.ctx.createGain(); g2.gain.value=0.3; o2.connect(g2); g2.connect(lp); o.connect(lp); lp.connect(g); g.connect(A.music);
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol*1.2,t+0.03); g.gain.setValueAtTime(vol*1.2,t+Math.max(0.04,d*0.75)); g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.05);
+  [o,o2].forEach(x=>{ x.start(t); x.stop(t+d+0.08); });
+}
+function nyBass(f,t,d,vol){ tone(f,t,d,'triangle',vol*1.2,A.music); tone(f/2,t,d*0.9,'sine',vol*0.7,A.music); }   // 튜바
+function nyPad(f,t,d,vol){ nyBrass(f,t,d,vol*0.5); }
+function nyDrum(n,t,vol){
+  if(n==='k'){ tone(90,t,0.35,'sine',vol*1.6,A.music,55); tone(140,t,0.2,'triangle',vol*0.5,A.music,80); }   // 팀파니
+  else if(n==='s'){ noise(t,0.12,vol*0.6,A.music,5000); noise(t,0.35,vol*0.18,A.music,9000); }               // 스네어 + 심벌
+}
+// 🎄 크리스마스 악기
+function xmLead(f,t,d,vol){   // 실로폰·벨 소리 + 부드러운 플루트
+  tone(f,t,Math.min(0.9,d+0.35),'sine',vol*1.5,A.music); tone(f*2,t,0.25,'sine',vol*0.45,A.music); tone(f*3,t,0.12,'sine',vol*0.2,A.music);
+  tone(f,t,d,'triangle',vol*0.6,A.music);
+}
+function xmBass(f,t,d,vol){ tone(f,t,Math.min(0.28,d),'triangle',vol*1.5,A.music); tone(f/2,t,Math.min(0.3,d),'sine',vol*0.7,A.music); }   // 통통 튀는 피치카토
+function xmPad(f,t,d,vol){ tone(f,t,d,'sine',vol*0.8,A.music); }
+function xmBells(t,vol){   // 썰매방울 (짤랑)
+  if(!A.xmNoise){ const len=A.ctx.sampleRate*0.3; A.xmNoise=A.ctx.createBuffer(1,len,A.ctx.sampleRate); const d=A.xmNoise.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1; }
+  for(let k=0;k<2;k++){
+    const s=A.ctx.createBufferSource(); s.buffer=A.xmNoise; const hp=A.ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7000;
+    const g=A.ctx.createGain(), tt=t+k*0.025; g.gain.setValueAtTime(vol,tt); g.gain.exponentialRampToValueAtTime(0.0001,tt+0.09);
+    s.connect(hp); hp.connect(g); g.connect(A.music); s.start(tt); s.stop(tt+0.12);
+  }
+}
+function xmDrum(n,t,vol,spb){
+  if(n==='k') tone(110,t,0.15,'sine',vol*1.0,A.music,60);
+  xmBells(t,vol*0.5); xmBells(t+spb*0.5,vol*0.35);   // 박마다 + 반박마다 썰매방울
+}
 function hwDrum(n,t,vol){
   if(n==='k'){ tone(120,t,0.28,'sine',vol*1.5,A.music,50); }
   else if(n==='s'){ tone(1700,t,0.035,'square',vol*0.28,A.music,900); tone(2600,t+0.015,0.03,'triangle',vol*0.3,A.music,1300); }
@@ -448,7 +516,13 @@ function schedMusic(){
     const st = A.vs[k]; if(!st) return;
     while(st.t < ahead){
       const [n,b] = v.notes[st.i];
-      if(HW){
+      if(false){   // (새해 악기 — 원래 악기 쓰기로 해서 꺼둠)
+        if(v.type==='drum') nyDrum(n,st.t,v.vol);
+        else if(n!=='R'){ if(k===0) nyBrass(nf(n),st.t,b*spb*0.9,v.vol); else if(v.type==='triangle'&&k===2) nyPad(nf(n),st.t,b*spb,v.vol); else nyBass(nf(n),st.t,b*spb*0.9,v.vol); }
+      } else if(XM){
+        if(v.type==='drum') xmDrum(n,st.t,v.vol,spb);
+        else if(n!=='R'){ if(k===0) xmLead(nf(n),st.t,b*spb*0.92,v.vol); else if(v.type==='triangle'&&k===2) xmPad(nf(n),st.t,b*spb,v.vol); else xmBass(nf(n),st.t,b*spb*0.92,v.vol); }
+      } else if(HW){
         if(v.type==='drum') hwDrum(n,st.t,v.vol);
         else if(v.type==='chord') n.split('+').forEach(c=>hwPad(nf(c),st.t,b*spb,v.vol));
         else if(v.type==='arp') hwBell(nf(n),st.t,v.vol);
@@ -528,6 +602,41 @@ function jingle(win){
   stopJingle();
   const J=A.ctx.createGain(); J.connect(A.sfx); A.jbus=J;
   const t0=A.ctx.currentTime+0.05, E=0.12;
+  if(NY){
+    const br=(n,t,d,v)=>{ const f=nf(n); tone(f,t,d,'sawtooth',v*0.5,J); tone(f,t,d,'square',v*0.25,J); tone(f/2,t,d,'triangle',v*0.6,J); };
+    const pop=(t,v)=>{ noise(t,0.25,v,J,2500); tone(rand(500,900),t,0.4,'sine',v*0.4,J,rand(1500,2500)); };
+    if(win){
+      // 🎆 승리: 「올드 랭 사인」 첫 소절 (새해 노래, 1788년, 저작권 없음) + 폭죽 팡팡
+      const Q=0.3; let t=t0;
+      [['C4',1],['F4',1.5],['F4',.5],['F4',1],['A4',1],['G4',1.5],['F4',.5],['G4',1],['A4',1],['F4',2]].forEach(([n,b])=>{ br(n,t,b*Q*0.95,0.07); t+=b*Q; });
+      [['F3',4],['C3',4],['F3',3]].reduce((tt,[n,b])=>{ tone(nf(n),tt,b*Q*0.95,'triangle',0.2,J); return tt+b*Q; },t0);
+      [0.9,1.8,2.7,3.0,3.3].forEach(dt=>pop(t0+dt,0.18));
+    } else {
+      // 🎆 게임오버: 제야의 종 "댕~ 댕~ 댕~" (점점 낮고 길게)
+      const t=t0+1.3;
+      [[0,220],[1.0,196],[2.0,165]].forEach(([dt,f])=>{ [1,2.76,5.4,0.5].forEach((m,i)=>tone(f*m,t+dt,[2.2,1.2,0.6,2.4][i],'sine',[0.16,0.06,0.03,0.12][i],J)); });
+    }
+    return;
+  }
+  if(XM){
+    const bell=(n,t,d,v)=>{ const f=nf(n); tone(f,t,d+0.4,'sine',v*1.4,J); tone(f*2,t,0.3,'sine',v*0.4,J); tone(f*3,t,0.15,'sine',v*0.2,J); };
+    const jb=(t,v)=>{ for(let k=0;k<2;k++){ const tt=t+k*0.02; noise(tt,0.08,v,J,9000); } };
+    if(win){
+      // 🎄 승리: 「징글벨」 후렴 첫 소절 (징글벨~ 징글벨~ 징글 올 더 웨이~) + 썰매방울
+      const E2=0.17; let t=t0;
+      [['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4]].forEach(([n,b])=>{ bell(n,t,b*E2,0.07); t+=b*E2; });
+      [['C4',4],['C4',4],['C4',4],['C4',4]].reduce((t,[n,b])=>{ tone(nf(n),t,0.25,'triangle',0.22,J); tone(nf('G3'),t+2*E2,0.25,'triangle',0.18,J); return t+b*E2; },t0);
+      for(let i=0;i<16;i++) jb(t0+i*E2,0.06);
+      ['C5','E5','G5','C6'].forEach(n=>tone(nf(n),t0+12*E2,1.0,'sine',0.04,J));
+    } else {
+      // 🎄 게임오버: 같은 「징글벨」을 단조로 느리게… 태엽 풀린 오르골처럼 점점 처지며 멈춤
+      const t=t0+1.3, notes=[['Eb5',1],['Eb5',1],['Eb5',2],['Eb5',1],['Eb5',1],['Eb5',2],['Eb5',1],['G5',1],['C5',1.5],['D5',.5],['C5',4]];
+      let tt=t, sp=0.2;
+      notes.forEach(([n,b],i)=>{ const slow=1+i*0.06; const f=nf(n)*(1-i*0.006); tone(f,tt,b*sp*slow+0.3,'sine',0.08,J); tone(f*2,tt,0.2,'sine',0.02,J); tt+=b*sp*slow; });
+      tone(nf('C3'),tt-0.2,1.2,'triangle',0.2,J); tone(55,tt-0.2,1.0,'sine',0.25,J,30);
+    }
+    return;
+  }
   if(HW){
     const org=(n,t,d,v)=>{ const f=nf(n); tone(f,t,d,'sawtooth',v*0.55,J); tone(f,t,d,'triangle',v,J); tone(f/2,t,d,'sine',v*0.8,J); };
     if(win){
@@ -593,6 +702,8 @@ const CHARS = {
   ney:       { name:'미셸 네',   img:null, coat:'#1d3a8a', trim:'#e8c34a', pants:'#f4f4f4' },
   napoleon:  { name:'나폴레옹',   img:null, coat:'#4a4f58', trim:'#1d3a8a', pants:'#f4f4f4' }
 };
+// 🎄 산타 미셸 네: 빨간 코트 + 흰 털 장식
+if(typeof CONFIG!=='undefined' && CONFIG.SEASON==='christmas') Object.assign(CHARS.ney,{ coat:'#c41e1e', trim:'#ffffff', pants:'#c41e1e' });
 function newCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 
 function processImage(img, S=220){
@@ -1015,6 +1126,14 @@ function nearestEnemies(n,range=700){
 const WHIP_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%273%203%2060%2058%27%3E%3Cpath%20d%3D%27M22%2042%20C34%2030%2056%2042%2052%2022%20C49%209%2030%2011%2034%2022%20C37%2031%2052%2025%2060%207%27%20fill%3D%27none%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%275.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20L22%2042%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%2713%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20L22%2042%27%20stroke%3D%27%239a6a3a%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M11%2053%20L19%2045%27%20stroke%3D%27%235a3410%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27butt%27%20stroke-dasharray%3D%272%202.5%27/%3E%3Ccircle%20cx%3D%2722.5%27%20cy%3D%2741.5%27%20r%3D%273.5%27%20fill%3D%27%23e8c34a%27%20stroke%3D%27%233a2410%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E";
 const WITCH_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2750%27%20rx%3D%2729%27%20ry%3D%277%27%20fill%3D%27%232a1238%27%20stroke%3D%27%23120818%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M16%2050%20Q24%2026%2052%206%20Q38%2028%2048%2050%20Z%27%20fill%3D%27%232a1238%27%20stroke%3D%27%23120818%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2741%27%20width%3D%2730%27%20height%3D%275%27%20fill%3D%27%23ff8a1a%27/%3E%3C/svg%3E";
 const SCROLL_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2732%27%20rx%3D%2726%27%20ry%3D%2729%27%20fill%3D%27%2382ff6e%27%20opacity%3D%27.25%27/%3E%3Cpath%20d%3D%27M14%2012%20L19%2015%20L24%2012%20L29%2015%20L34%2012%20L39%2015%20L44%2012%20L50%2015%20L50%2052%20L45%2049%20L40%2052%20L35%2049%20L30%2052%20L25%2049%20L20%2052%20L14%2049%20Z%27%20fill%3D%27%23d8b878%27%20stroke%3D%27%235a3a10%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2740%27%20r%3D%274%27%20fill%3D%27%236e4614%27%20opacity%3D%27.35%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2711%27%20rx%3D%2722%27%20ry%3D%274%27%20fill%3D%27%238a5a20%27%20stroke%3D%27%233a2008%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2753%27%20rx%3D%2722%27%20ry%3D%274%27%20fill%3D%27%238a5a20%27%20stroke%3D%27%233a2008%27%20stroke-width%3D%271.5%27/%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2725%27%20rx%3D%2710%27%20ry%3D%274.5%27%20fill%3D%27none%27%20stroke%3D%27%232ec82e%27%20stroke-width%3D%272.2%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2725%27%20r%3D%272.3%27%20fill%3D%27%232ec82e%27/%3E%3Cpath%20d%3D%27M22%2034%20L27%2039%20L24%2044%20M32%2033%20L32%2045%20M28%2039%20L36%2039%20M42%2034%20L37%2038%20L42%2044%27%20fill%3D%27none%27%20stroke%3D%27%232ec82e%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E";
+const SNOW_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2734%27%20r%3D%2722%27%20fill%3D%27%23ffffff%27%20stroke%3D%27%237a9cc8%27%20stroke-width%3D%273%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2728%27%20r%3D%277%27%20fill%3D%27%23eaf3ff%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2742%27%20r%3D%275%27%20fill%3D%27%23cfe0f5%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2744%27%20r%3D%273%27%20fill%3D%27%23cfe0f5%27/%3E%3C/svg%3E";
+const GIFT_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%2710%27%20y%3D%2726%27%20width%3D%2744%27%20height%3D%2730%27%20rx%3D%273%27%20fill%3D%27%23d42a2a%27%20stroke%3D%27%237a0e0e%27%20stroke-width%3D%272.5%27/%3E%3Crect%20x%3D%277%27%20y%3D%2718%27%20width%3D%2750%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%23e84040%27%20stroke%3D%27%237a0e0e%27%20stroke-width%3D%272.5%27/%3E%3Crect%20x%3D%2728%27%20y%3D%2718%27%20width%3D%278%27%20height%3D%2738%27%20fill%3D%27%23f2c230%27/%3E%3Cpath%20d%3D%27M32%2018%20C22%204%2010%2012%2022%2018%20Z%20M32%2018%20C42%204%2054%2012%2042%2018%20Z%27%20fill%3D%27%23f2c230%27%20stroke%3D%27%23a07a10%27%20stroke-width%3D%272%27/%3E%3C/svg%3E";
+const CANE_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M22%2058%20L22%2022%20A12%2012%200%200%201%2046%2022%20L46%2028%27%20fill%3D%27none%27%20stroke%3D%27%237a0e0e%27%20stroke-width%3D%2713%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M22%2058%20L22%2022%20A12%2012%200%200%201%2046%2022%20L46%2028%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M22%2058%20L22%2022%20A12%2012%200%200%201%2046%2022%20L46%2028%27%20fill%3D%27none%27%20stroke%3D%27%23d42a2a%27%20stroke-width%3D%279%27%20stroke-dasharray%3D%275%206%27%20stroke-linecap%3D%27butt%27/%3E%3C/svg%3E";
+const SANTA_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M12%2046%20Q20%2014%2040%2010%20Q56%2010%2054%2030%20L48%2030%20Q46%2020%2038%2022%20Q30%2026%2052%2046%20Z%27%20fill%3D%27%23d42a2a%27%20stroke%3D%27%237a0e0e%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%278%27%20y%3D%2742%27%20width%3D%2748%27%20height%3D%2712%27%20rx%3D%276%27%20fill%3D%27%23ffffff%27%20stroke%3D%27%23b8c8d8%27%20stroke-width%3D%272%27/%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%2733%27%20r%3D%277%27%20fill%3D%27%23ffffff%27%20stroke%3D%27%23b8c8d8%27%20stroke-width%3D%272%27/%3E%3C/svg%3E";
+const ROCKET_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20transform%3D%27rotate%2845%2032%2032%29%27%3E%3Crect%20x%3D%2724%27%20y%3D%2718%27%20width%3D%2716%27%20height%3D%2730%27%20rx%3D%273%27%20fill%3D%27%23d42a2a%27%20stroke%3D%27%236a0a0a%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2724%27%20y%3D%2728%27%20width%3D%2716%27%20height%3D%275%27%20fill%3D%27%23f2c230%27/%3E%3Cpath%20d%3D%27M24%2018%20L32%204%20L40%2018%20Z%27%20fill%3D%27%23f2c230%27%20stroke%3D%27%238a6a10%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M28%2048%20L32%2060%20L36%2048%20Z%27%20fill%3D%27%23ff8a1a%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273%27%20fill%3D%27%23ffd84a%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%276%27%20r%3D%272%27%20fill%3D%27%23ff7ad0%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2722%27%20r%3D%272%27%20fill%3D%27%234aa8ff%27/%3E%3C/svg%3E";
+const POUCH_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M18%2024%20Q8%2050%2020%2058%20L44%2058%20Q56%2050%2046%2024%20Z%27%20fill%3D%27%23d42a6a%27%20stroke%3D%27%236a0a2a%27%20stroke-width%3D%272.5%27/%3E%3Cpath%20d%3D%27M20%2024%20Q24%2014%2032%2018%20Q40%2014%2044%2024%20Z%27%20fill%3D%27%23e84a8a%27%20stroke%3D%27%236a0a2a%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2718%27%20y%3D%2722%27%20width%3D%2728%27%20height%3D%275%27%20rx%3D%272%27%20fill%3D%27%23f2c230%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2742%27%20r%3D%279%27%20fill%3D%27%23f2c230%27%20stroke%3D%27%238a6a10%27%20stroke-width%3D%271.5%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2747%27%20font-size%3D%2712%27%20text-anchor%3D%27middle%27%20fill%3D%27%238a1010%27%20font-weight%3D%27bold%27%3E%E7%A6%8F%3C/text%3E%3C/svg%3E";
+const STREAM_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M8%2056%20C20%2040%2010%2030%2024%2022%20C38%2014%2030%206%2056%208%27%20fill%3D%27none%27%20stroke%3D%27%23ff4a8a%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2056%20C20%2040%2010%2030%2024%2022%20C38%2014%2030%206%2056%208%27%20fill%3D%27none%27%20stroke%3D%27%23ffd84a%27%20stroke-width%3D%276%27%20stroke-dasharray%3D%276%208%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%2740%27%20y%3D%2730%27%20width%3D%276%27%20height%3D%274%27%20fill%3D%27%234aa8ff%27%20transform%3D%27rotate%2830%2043%2032%29%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%276%27%20height%3D%274%27%20fill%3D%27%237ae07a%27%20transform%3D%27rotate%28-20%2017%2016%29%27/%3E%3Crect%20x%3D%2746%27%20y%3D%2746%27%20width%3D%276%27%20height%3D%274%27%20fill%3D%27%23ff7ad0%27/%3E%3C/svg%3E";
+const PARTY_ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cpath%20d%3D%27M14%2054%20L32%206%20L50%2054%20Z%27%20fill%3D%27%234a6aff%27%20stroke%3D%27%231a2a7a%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M20%2038%20L44%2038%20L46%2044%20L18%2044%20Z%27%20fill%3D%27%23ffd84a%27/%3E%3Cpath%20d%3D%27M26%2022%20L38%2022%20L40%2028%20L24%2028%20Z%27%20fill%3D%27%23ff4a8a%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%277%27%20r%3D%276%27%20fill%3D%27%23ffd84a%27%20stroke%3D%27%23a07a10%27%20stroke-width%3D%271.5%27/%3E%3Crect%20x%3D%2710%27%20y%3D%2752%27%20width%3D%2744%27%20height%3D%276%27%20rx%3D%273%27%20fill%3D%27%23ff4a8a%27/%3E%3C/svg%3E";
 const ICON_IMG = {};   // 캔버스(HUD)용 이미지 캐시
 function iconHTML(id){ const w=WEAPON_DATA[id]; return w.iconImg ? `<img src="${w.iconImg}" alt="" style="width:1em;height:1em;vertical-align:-0.12em">` : w.icon; }
 function drawWeaponIcon(id,x,y,size){
@@ -1043,7 +1162,7 @@ const WEAPON_DATA = {
       { damage:10 } ]               // Lv8  → CD 0.8 / DMG 30 / 투사체 4
   },
   docs: {
-    name:'외교문서', icon:'📜', iconImg:(CONFIG.HALLOWEEN?SCROLL_ICON:null), behavior:'orbit',
+    name:'외교문서', icon:'📜', iconImg:(CONFIG.SEASON==='halloween'?SCROLL_ICON:CONFIG.SEASON==='christmas'?GIFT_ICON:CONFIG.SEASON==='newyear'?POUCH_ICON:null), behavior:'orbit',
     intro:'외교문서가 주변을 돌며 다가오는 적들을 밀어낸다.',
     flavor:'메테르니히의 자존심',
     base:{ damage:10, area:1, speed:1, projectiles:1, knockback:1 },
@@ -1071,7 +1190,7 @@ const WEAPON_DATA = {
       { damage:5 } ]                        // Lv8  → DMG 40 / 범위 120% / 투사체 2
   },
   hat: {
-    name:'메테르니히의 모자', icon:'🎩', iconImg:(CONFIG.HALLOWEEN?WITCH_ICON:null), behavior:'boomerang',
+    name:'메테르니히의 모자', icon:'🎩', iconImg:(CONFIG.SEASON==='halloween'?WITCH_ICON:CONFIG.SEASON==='christmas'?SANTA_ICON:CONFIG.SEASON==='newyear'?PARTY_ICON:null), behavior:'boomerang',
     intro:'모자를 던진다. 적을 관통하며 갔다가 되돌아온다.',
     flavor:'생각보다 은근 아파',
     base:{ cooldown:2, interval:0.1, damage:5, area:1, speed:1, projectiles:1, knockback:1 },
@@ -1086,6 +1205,20 @@ const WEAPON_DATA = {
   }
 };
 
+// 🎄 크리스마스 동안 무기 이름·아이콘 바꾸기 (성능은 그대로)
+if(XM){
+  Object.assign(WEAPON_DATA.pen,  { name:'눈뭉치', iconImg:SNOW_ICON, intro:'가장 가까운 적에게 눈뭉치를 던진다.', flavor:'꽉꽉 뭉쳤다. 돌은 안 넣었음 (아마도)' });
+  Object.assign(WEAPON_DATA.docs, { name:'선물상자', intro:'선물상자가 주변을 돌며 다가오는 적들을 밀어낸다.', flavor:'열어보면 외교문서 들어있음' });
+  Object.assign(WEAPON_DATA.whip, { name:'지팡이사탕 채찍', iconImg:CANE_ICON, flavor:'달고 따가운 거' });
+  Object.assign(WEAPON_DATA.hat,  { name:'메테르니히의 산타 모자', intro:'산타 모자를 던진다. 적을 관통하며 갔다가 되돌아온다.', flavor:'생각보다 은근 아파 (메리 크리스마스)' });
+}
+// 🎆 새해 동안 무기 이름·아이콘 (성능은 그대로)
+if(NY){
+  Object.assign(WEAPON_DATA.pen,  { name:'폭죽', iconImg:ROCKET_ICON, intro:'가장 가까운 적에게 폭죽을 쏜다.', flavor:'펑! 새해 복 많이 받으세요' });
+  Object.assign(WEAPON_DATA.docs, { name:'복주머니', intro:'복주머니가 주변을 돌며 다가오는 적들을 밀어낸다.', flavor:'열어보면 외교문서 들어있음 (또)' });
+  Object.assign(WEAPON_DATA.whip, { name:'꽃가루 리본', iconImg:STREAM_ICON, flavor:'축하합니다 (아픔)' });
+  Object.assign(WEAPON_DATA.hat,  { name:'메테르니히의 고깔모자', intro:'고깔모자를 던진다. 적을 관통하며 갔다가 되돌아온다.', flavor:'파티는 끝나지 않는다' });
+}
 function weaponStats(id, lv){
   const d=WEAPON_DATA[id], s={...d.base};
   for(let i=1;i<lv && i<d.levels.length;i++){
@@ -1137,6 +1270,8 @@ const WEAPON_LOGIC = {
       }
     },
     drawObj(o){
+      if(XM){ drawSnowball(o); return; }   // 🎄 눈뭉치
+      if(NY){ drawRocket(o); return; }     // 🎆 폭죽
       const s=o.r/7;
       ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(o.ang); ctx.scale(s,s);
       ctx.strokeStyle='rgba(20,20,60,.35)'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(-16,0); ctx.lineTo(-34,0); ctx.stroke(); // 잉크 자국
@@ -1171,6 +1306,8 @@ const WEAPON_LOGIC = {
       for(let i=0;i<n;i++){
         const a=w.ang+i/n*TAU, ox=P.x+Math.cos(a)*R, oy=P.y+Math.sin(a)*R;
         if(HW){ drawCursedScroll(ox,oy,a,sz,i,R); continue; }   // 🎃 저주받은 파피루스
+        if(XM){ drawGift(ox,oy,a,sz,i,R); continue; }           // 🎄 선물상자
+        if(NY){ drawPouch(ox,oy,a,sz,i,R); continue; }          // 🎆 복주머니
         ctx.strokeStyle='rgba(255,250,230,.45)'; ctx.lineWidth=sz*0.9;             // 잔상
         ctx.beginPath(); ctx.arc(P.x,P.y,R,a-0.45,a); ctx.stroke();
         ctx.save(); ctx.translate(ox,oy); ctx.rotate(a+Math.PI/2+Math.sin(G.t*8+i)*0.2);
@@ -1225,7 +1362,10 @@ const WEAPON_LOGIC = {
       ctx.strokeStyle='#3a2410'; ctx.lineWidth=3;
       ctx.beginPath(); ctx.moveTo(0,0);
       for(let k=1;k<=10;k++){ const t=k/10; ctx.lineTo(L*t*(0.6+0.4*Math.min(1,p*3)), Math.sin(t*6-p*12)*Hh*0.18*(1-t*0.3)); }
-      ctx.stroke();
+      if(XM){ ctx.lineCap='round'; ctx.strokeStyle='#fff'; ctx.lineWidth=6; ctx.stroke(); ctx.strokeStyle='#d42a2a'; ctx.setLineDash([7,7]); ctx.stroke(); ctx.setLineDash([]); }   // 🎄 지팡이사탕
+      else if(NY){ ctx.lineCap='round'; ctx.strokeStyle='#ff4a8a'; ctx.lineWidth=6; ctx.stroke(); ctx.strokeStyle='#ffd84a'; ctx.setLineDash([6,9]); ctx.stroke(); ctx.setLineDash([]);   // 🎆 꽃가루 리본
+        for(let k=0;k<10;k++){ ctx.fillStyle=['#ff4a8a','#ffd84a','#4ad0ff','#7ae07a'][k%4]; ctx.fillRect(L*(0.1+k*0.09),Math.sin(k*2.3+p*9)*Hh*0.45-2,5,3); } }
+      else if(!NY) ctx.stroke();
       ctx.restore(); ctx.globalAlpha=1;
     }
   },
@@ -1279,6 +1419,8 @@ const WEAPON_LOGIC = {
     drawObj(o){
       ctx.save(); ctx.globalAlpha=o.alpha; ctx.translate(o.x,o.y); ctx.rotate(o.rot);
       if(HW) drawWitchHat(0,o.r*0.45,o.r*2.1,o.r*2.4);   // 🎃 쓰고 있던 그 마녀 모자가 날아감
+      else if(XM) drawSantaHat(0,o.r*0.45,o.r*2.1,o.r*2.4);   // 🎄 쓰고 있던 산타 모자가 날아감
+      else if(NY) drawPartyHat(0,o.r*0.6,o.r*2.1,o.r*2.4);    // 🎆 쓰고 있던 고깔모자가 날아감
       else { ctx.font=`${Math.round(o.r*2.2)}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('🎩',0,0); }
       ctx.restore(); ctx.globalAlpha=1;
     }
@@ -1342,7 +1484,7 @@ function openLevelUp(){
     const d=document.createElement('div'); d.className='card';
     let ic,nm,lv,ds,fl;
     if(o.kind==='w'){ const w=WEAPON_DATA[o.key]; ic=iconHTML(o.key); nm=w.name; lv=o.lv===0?'새 무기! (Lv 1)':`Lv ${o.lv} → ${o.lv+1}${o.lv+1===MAX_WEAPON_LV?' (MAX)':''}`; ds=levelUpText(o.key,o.lv+1); fl=w.flavor; }
-    else { ic=HW?'🥧':'🍰'; nm=HW?'호박파이':'자허토르테'; lv='만렙 보상'; ds='체력 전부 회복'; fl='맛도리'; }
+    else { ic=HW?'🥧':XM?'🎂':NY?'🍲':'🍰'; nm=HW?'호박파이':XM?'크리스마스 케이크':NY?'떡국':'자허토르테'; lv='만렙 보상'; ds='체력 전부 회복'; fl='맛도리'; }
     d.innerHTML=`<span class="key">${i+1}</span><div class="ic">${ic}</div><div class="nm">${nm}</div><div class="lv">${lv}</div><div class="ds">${ds}</div><div class="fl">${fl}</div>`;
     d.onclick=()=>{
       if(o.kind==='w'){ giveWeapon(o.key); }
@@ -1534,7 +1676,7 @@ function update(dt){
   for(const it of G.items){
     const d=Math.hypot(P.x-it.x,P.y-it.y);
     if(d<P.r+18){ it.got=true;
-      if(it.kind==='cake'){ const h=CONFIG.BAL.CAKE_HEAL; P.hp=Math.min(P.maxHp,P.hp+h); floatText(P.x,P.y-50,(HW?'🥧 +':'🍰 +')+h,'#7fff7f',15); sfx('heal'); voice(['cake1','cake2'],'cake',2); if(Math.random()<0.12) say(P,pick(['아싸!','맛도리','달다','짭조름하구만']),2); }
+      if(it.kind==='cake'){ const h=CONFIG.BAL.CAKE_HEAL; P.hp=Math.min(P.maxHp,P.hp+h); floatText(P.x,P.y-50,(HW?'🥧 +':XM?'🎂 +':NY?'🍲 +':'🍰 +')+h,'#7fff7f',15); sfx('heal'); voice(['cake1','cake2'],'cake',2); if(Math.random()<0.12) say(P,pick(['아싸!','맛도리','달다','짭조름하구만']),2); }
       else { G.gems.forEach(g=>g.pull=true); floatText(P.x,P.y-50,'비밀경찰 보고서!','#ffd84a',15); sfx('heal'); }
     }
   }
@@ -1566,6 +1708,18 @@ if(HW) Object.assign(THEMES,{
   base: { bg:[150,128,160], grid:[90,50,110,.16], deco:['#ff8a1a','#6a5a7a','#d8ffb0'], vig:[40,10,60,.3] },     // 황혼 라벤더 (밝게)
   gold: { bg:[84,52,14],  grid:[255,190,60,.16], deco:['#ffb02a','#7a5a3a','#fff3a0'], vig:[20,8,0,.5] },        // 미셸 네: 촛불 금색
   blue: { bg:[20,30,70],  grid:[140,170,255,.15], deco:['#ff8a1a','#5a6a9a','#c8d8ff'], vig:[0,0,20,.5] },       // 나폴레옹: 달밤 파랑
+});
+// 🎆 새해 배경: 밤 광장 (너무 어둡지 않게)
+if(NY) Object.assign(THEMES,{
+  base: { bg:[122,128,176], grid:[255,215,110,.16], deco:['#ffd84a','#ff4a8a','#4ad0ff'], vig:[20,20,60,.3] },   // 새해 밤 광장
+  gold: { bg:[226,190,120], grid:[120,70,10,.2],    deco:['#b8901a','#d42a2a','#ffffff'], vig:[255,210,120,.3] },  // 미셸 네: 제야의 종 (청동빛)
+  blue: { bg:[44,54,104],   grid:[255,215,110,.16], deco:['#ffd84a','#ff4a8a','#4ad0ff'], vig:[0,0,30,.45] },      // 나폴레옹: 자정
+});
+// 🎄 크리스마스 배경: 눈밭
+if(XM) Object.assign(THEMES,{
+  base: { bg:[226,234,242], grid:[110,140,180,.18], deco:['#2f7a3a','#ffffff','#d42a2a'], vig:[150,180,220,.25] },   // 눈밭
+  gold: { bg:[238,208,150], grid:[150,90,20,.2],    deco:['#2f7a3a','#fff7e0','#d42a2a'], vig:[255,220,150,.3] },    // 미셸 네: 따뜻한 벽난로
+  blue: { bg:[60,82,130],   grid:[200,220,255,.16], deco:['#2f7a3a','#e8f0ff','#ffd84a'], vig:[0,10,40,.4] },        // 나폴레옹: 눈 오는 밤
 });
 function themeKey(){
   const b=G.boss;
@@ -1611,6 +1765,127 @@ function drawCursedScroll(ox,oy,a,sz,i,R){
   ctx.moveTo(w*0.5,h*0.2); ctx.lineTo(w*0.25,h*0.4); ctx.lineTo(w*0.5,h*0.6); ctx.stroke();
   ctx.restore();
 }
+// 🎆 고깔모자 (쓰고 있는 것 = 날아가는 것)
+function drawPartyHat(cx,hy,bwid,hH){
+  ctx.fillStyle='#4a6aff'; ctx.strokeStyle='#1a2a7a'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(cx-bwid*0.38,hy); ctx.lineTo(cx+bwid*0.05,hy-hH*0.68); ctx.lineTo(cx+bwid*0.38,hy); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.clip(); ctx.fillStyle='#ffd84a'; ctx.fillRect(cx-bwid,hy-hH*0.2,bwid*2,hH*0.1); ctx.fillStyle='#ff4a8a'; ctx.fillRect(cx-bwid,hy-hH*0.42,bwid*2,hH*0.08); ctx.restore();
+  ctx.fillStyle='#ff4a8a'; ctx.fillRect(cx-bwid*0.42,hy-hH*0.04,bwid*0.84,hH*0.07);
+  ctx.fillStyle='#ffd84a'; ctx.strokeStyle='#a07a10'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx+bwid*0.05,hy-hH*0.7,hH*0.07,0,TAU); ctx.fill(); ctx.stroke();
+}
+function drawPouch(ox,oy,a,sz,i,R){   // 🧧 복주머니 (외교문서 대신) + 금빛 잔상
+  ctx.strokeStyle='rgba(255,200,40,.5)'; ctx.lineWidth=sz*0.5; ctx.lineCap='round'; ctx.beginPath(); ctx.arc(P.x,P.y,R,a-0.45,a-0.12); ctx.stroke();
+  ctx.save(); ctx.translate(ox,oy); ctx.rotate(Math.sin(G.t*5+i)*0.3);
+  const c=[['#d42a6a','#6a0a2a'],['#2a6ad4','#0a2a6a'],['#2a9a5a','#0a4a2a']][i%3], w=sz;
+  ctx.fillStyle=c[0]; ctx.strokeStyle=c[1]; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(-w*0.55,-w*0.45); ctx.quadraticCurveTo(-w*1.15,w*0.6,-w*0.5,w*0.95); ctx.lineTo(w*0.5,w*0.95); ctx.quadraticCurveTo(w*1.15,w*0.6,w*0.55,-w*0.45); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-w*0.5,-w*0.45); ctx.quadraticCurveTo(-w*0.3,-w*1.0,0,-w*0.75); ctx.quadraticCurveTo(w*0.3,-w*1.0,w*0.5,-w*0.45); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#f2c230'; ctx.fillRect(-w*0.58,-w*0.55,w*1.16,w*0.18);
+  ctx.beginPath(); ctx.arc(0,w*0.3,w*0.36,0,TAU); ctx.fill();
+  ctx.fillStyle='#8a1010'; ctx.font=`bold ${Math.round(w*0.5)}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('福',0,w*0.32);
+  ctx.restore();
+}
+function drawRocket(o){   // 🎆 폭죽 (펜 대신) + 불꽃 꼬리
+  const r=o.r, c=Math.cos(o.ang), sn=Math.sin(o.ang);
+  for(let k=1;k<=5;k++){ ctx.fillStyle=['#ffd84a','#ff8a1a','#ff4a8a','#ffd84a','#ffffff'][k-1]; ctx.globalAlpha=1-k*0.16;
+    ctx.beginPath(); ctx.arc(o.x-c*r*1.2*k+Math.sin(G.t*40+k)*2,o.y-sn*r*1.2*k+Math.cos(G.t*40+k)*2,r*(0.55-k*0.07),0,TAU); ctx.fill(); }
+  ctx.globalAlpha=1;
+  ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(o.ang);
+  ctx.fillStyle='#d42a2a'; ctx.strokeStyle='#6a0a0a'; ctx.lineWidth=1.2; ctx.fillRect(-r*1.2,-r*0.5,r*1.8,r); ctx.strokeRect(-r*1.2,-r*0.5,r*1.8,r);
+  ctx.fillStyle='#f2c230'; ctx.fillRect(-r*0.5,-r*0.5,r*0.35,r); ctx.beginPath(); ctx.moveTo(r*0.6,-r*0.5); ctx.lineTo(r*1.4,0); ctx.lineTo(r*0.6,r*0.5); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drawGoatHorns(x,y,s){   // 🐐 2027 정미년(양띠): 굽은 양 뿔
+  ctx.strokeStyle='#d8c8a0'; ctx.lineWidth=Math.max(3,s*0.18); ctx.lineCap='round';
+  for(const k of [-1,1]){ ctx.beginPath(); ctx.moveTo(x+k*s*0.15,y); ctx.quadraticCurveTo(x+k*s*0.2,y-s*0.7,x+k*s*0.75,y-s*0.55); ctx.quadraticCurveTo(x+k*s*0.95,y-s*0.2,x+k*s*0.6,y-s*0.1); ctx.stroke(); }
+  ctx.strokeStyle='#8a7a50'; ctx.lineWidth=1; for(const k of [-1,1]) for(let j=1;j<4;j++){ const tt=j/4; ctx.beginPath(); ctx.moveTo(x+k*s*(0.15+0.5*tt)-3,y-s*0.55*Math.sin(tt*2.5)); ctx.lineTo(x+k*s*(0.15+0.5*tt)+3,y-s*0.55*Math.sin(tt*2.5)-3); ctx.stroke(); }
+}
+// 🎆 제야의 종 미셸 네: 청동 종 한가운데 얼굴, 종이 흔들리며 "댕~" 물결
+function drawNeyBell(x,y,headH,face,walk,moving,flash,img,ch){
+  const foot=y+headH*0.73, Hb=headH*1.9, Wb=headH*1.45, sw=Math.sin(G.t*3)*0.12, legs=moving?Math.sin(walk)*headH*0.12:0;
+  ctx.fillStyle='rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(x,foot,Wb*0.45,headH*0.1,0,0,TAU); ctx.fill();
+  ctx.strokeStyle='#222'; ctx.lineWidth=Math.max(3,headH*0.08); ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x-headH*0.15,foot-headH*0.25); ctx.lineTo(x-headH*0.15+legs,foot); ctx.moveTo(x+headH*0.15,foot-headH*0.25); ctx.lineTo(x+headH*0.15-legs,foot); ctx.stroke();
+  const top=foot-headH*0.22-Hb;
+  ctx.save(); ctx.translate(x,top); ctx.rotate(sw);
+  // 소리 물결
+  ctx.strokeStyle='rgba(255,230,140,.5)'; ctx.lineWidth=2; const ph=(G.t*1.5)%1;
+  for(const k of [-1,1]){ ctx.beginPath(); ctx.arc(k*Wb*0.62,Hb*0.7,Wb*(0.15+ph*0.25),k<0?Math.PI*0.6:-Math.PI*0.4,k<0?Math.PI*1.4:Math.PI*0.4); ctx.stroke(); }
+  // 종 몸통
+  const body=()=>{ ctx.beginPath(); ctx.moveTo(-Wb*0.28,0); ctx.quadraticCurveTo(-Wb*0.36,Hb*0.55,-Wb*0.5,Hb*0.9); ctx.quadraticCurveTo(0,Hb*1.0,Wb*0.5,Hb*0.9); ctx.quadraticCurveTo(Wb*0.36,Hb*0.55,Wb*0.28,0); ctx.quadraticCurveTo(0,-Hb*0.12,-Wb*0.28,0); ctx.closePath(); };
+  const gr=ctx.createLinearGradient(-Wb*0.5,0,Wb*0.5,0); gr.addColorStop(0,'#6a4a1a'); gr.addColorStop(0.35,'#c8963a'); gr.addColorStop(0.6,'#e8c060'); gr.addColorStop(1,'#6a4a1a');
+  ctx.fillStyle=gr; ctx.strokeStyle='#3a2408'; ctx.lineWidth=2; body(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#8a6a2a'; ctx.fillRect(-Wb*0.08,-Hb*0.14,Wb*0.16,Hb*0.1);                 // 종 고리
+  ctx.strokeStyle='#5a3a10'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-Wb*0.47,Hb*0.84); ctx.quadraticCurveTo(0,Hb*0.93,Wb*0.47,Hb*0.84); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-Wb*0.32,Hb*0.22); ctx.quadraticCurveTo(0,Hb*0.17,Wb*0.32,Hb*0.22); ctx.stroke();
+  const fh=headH*0.95, fw=fh*img.width/img.height;
+  ctx.save(); ctx.translate(0,Hb*0.54); ctx.scale(face*(ch.flip?-1:1),1); ctx.drawImage(img,-fw/2,-fh/2,fw,fh);
+  if(flash>0){ ctx.globalAlpha=0.6; ctx.drawImage(ch.imgW,-fw/2,-fh/2,fw,fh); ctx.globalAlpha=1; } ctx.restore();
+  if(flash>0){ ctx.globalAlpha=0.5; ctx.fillStyle='#fff'; body(); ctx.fill(); ctx.globalAlpha=1; }
+  ctx.restore();
+}
+// 🎄 산타 모자 (쓰고 있는 것 = 날아가는 것)
+function drawSantaHat(cx,hy,bwid,hH){
+  ctx.fillStyle='#d42a2a'; ctx.strokeStyle='#7a0e0e'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(cx-bwid*0.42,hy); ctx.quadraticCurveTo(cx-bwid*0.25,hy-hH*0.55,cx+bwid*0.15,hy-hH*0.58);
+  ctx.quadraticCurveTo(cx+bwid*0.55,hy-hH*0.55,cx+bwid*0.6,hy-hH*0.22); ctx.lineTo(cx+bwid*0.48,hy-hH*0.2);
+  ctx.quadraticCurveTo(cx+bwid*0.4,hy-hH*0.38,cx+bwid*0.12,hy-hH*0.3); ctx.quadraticCurveTo(cx+bwid*0.3,hy-hH*0.15,cx+bwid*0.42,hy); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.strokeStyle='#b8c8d8'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.ellipse(cx,hy,bwid*0.5,hH*0.09,0,0,TAU); ctx.fill(); ctx.stroke();       // 흰 털 띠
+  ctx.beginPath(); ctx.arc(cx+bwid*0.56,hy-hH*0.2,hH*0.08,0,TAU); ctx.fill(); ctx.stroke();      // 방울
+}
+function drawGift(ox,oy,a,sz,i,R){   // 🎁 선물상자 (외교문서 대신) + 금빛 반짝 잔상
+  ctx.strokeStyle='rgba(255,215,90,.35)'; ctx.lineWidth=sz*0.7; ctx.beginPath(); ctx.arc(P.x,P.y,R,a-0.45,a); ctx.stroke();
+  ctx.save(); ctx.translate(ox,oy); ctx.rotate(Math.sin(G.t*5+i)*0.25);
+  const c=i%2?['#2f8a3a','#1a5a22']:['#d42a2a','#7a0e0e'], w=sz*0.95;
+  ctx.fillStyle=c[0]; ctx.strokeStyle=c[1]; ctx.lineWidth=1.5;
+  ctx.fillRect(-w,-w*0.7,w*2,w*1.7); ctx.strokeRect(-w,-w*0.7,w*2,w*1.7);
+  ctx.fillRect(-w*1.1,-w*0.95,w*2.2,w*0.4); ctx.strokeRect(-w*1.1,-w*0.95,w*2.2,w*0.4);
+  ctx.fillStyle='#f2c230'; ctx.fillRect(-w*0.17,-w*0.95,w*0.34,w*1.95); ctx.fillRect(-w,w*0.05,w*2,w*0.28);
+  ctx.beginPath(); ctx.ellipse(-w*0.35,-w*1.1,w*0.38,w*0.22,-0.4,0,TAU); ctx.ellipse(w*0.35,-w*1.1,w*0.38,w*0.22,0.4,0,TAU); ctx.fill();
+  ctx.restore();
+}
+function drawSnowball(o){   // ❄️ 눈뭉치 (펜 대신) + 흩날리는 눈가루
+  const r=o.r*1.15;
+  ctx.fillStyle='rgba(255,255,255,.55)';
+  for(let k=1;k<=3;k++){ ctx.beginPath(); ctx.arc(o.x-Math.cos(o.ang)*r*1.3*k,o.y-Math.sin(o.ang)*r*1.3*k,r*(0.55-k*0.12),0,TAU); ctx.fill(); }
+  ctx.fillStyle='#fff'; ctx.strokeStyle='#7a9cc8'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(o.x,o.y,r,0,TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#cfe0f5'; ctx.beginPath(); ctx.arc(o.x+r*0.3,o.y+r*0.3,r*0.35,0,TAU); ctx.fill();
+}
+// 🎄 크리스마스 트리 미셸 네: 트리 한가운데 얼굴, 꼭대기 별, 반짝이는 전구, 아래엔 종종걸음 다리
+function drawNeyTree(x,y,headH,face,walk,moving,flash,img,ch){
+  const foot=y+headH*0.73, Ht=headH*2.3, Wt=headH*1.35, sw=moving?Math.sin(walk)*headH*0.12:0;
+  ctx.fillStyle='rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(x,foot,Wt*0.45,headH*0.1,0,0,TAU); ctx.fill();
+  // 다리 + 줄기
+  ctx.strokeStyle='#222'; ctx.lineWidth=Math.max(3,headH*0.08); ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(x-headH*0.1,foot-headH*0.22); ctx.lineTo(x-headH*0.1+sw,foot); ctx.moveTo(x+headH*0.1,foot-headH*0.22); ctx.lineTo(x+headH*0.1-sw,foot); ctx.stroke();
+  ctx.fillStyle='#6a4220'; ctx.fillRect(x-headH*0.13,foot-headH*0.38,headH*0.26,headH*0.2);
+  const base=foot-headH*0.32, bob=moving?Math.abs(Math.sin(walk))*headH*0.04:0;
+  const layers=[[0,1.0,0.42],[0.3,0.8,0.4],[0.57,0.58,0.43]];   // [시작 높이 비율, 폭 비율, 층 높이 비율]
+  const tri=(col)=>{ ctx.fillStyle=col; for(const [h0,wr,hr] of layers){ const yb=base-Ht*0.85*h0-bob, yt=yb-Ht*hr;
+    ctx.beginPath(); ctx.moveTo(x-Wt*wr/2,yb); ctx.quadraticCurveTo(x,yb+headH*0.08,x+Wt*wr/2,yb); ctx.lineTo(x,yt); ctx.closePath(); ctx.fill(); } };
+  ctx.strokeStyle='#123a18'; ctx.lineWidth=2; tri('#2f7a3a');
+  for(const [h0,wr,hr] of layers){ const yb=base-Ht*0.85*h0-bob, yt=yb-Ht*hr; ctx.beginPath(); ctx.moveTo(x-Wt*wr/2,yb); ctx.lineTo(x,yt); ctx.lineTo(x+Wt*wr/2,yb); ctx.stroke(); }
+  // 금색 장식 줄
+  ctx.strokeStyle='#f2c230'; ctx.lineWidth=2.5;
+  for(const [h0,wr] of layers){ const yb=base-Ht*0.85*h0-bob; ctx.beginPath(); ctx.moveTo(x-Wt*wr*0.42,yb-headH*0.08); ctx.quadraticCurveTo(x,yb+headH*0.05,x+Wt*wr*0.42,yb-headH*0.22); ctx.stroke(); }
+  // 반짝이는 전구 / 오너먼트
+  const cols=['#d42a2a','#f2c230','#4aa8ff','#ff7ad0','#ffffff'];
+  for(let i=0;i<18;i++){ const L=layers[i%3], yb=base-Ht*0.85*L[0]-bob, fy=0.2+((i*37)%60)/100, yy=yb-Ht*L[2]*fy, half=Wt*L[1]/2*(1-fy)*0.85, xx=x+half*(((i*53)%100)/50-1);
+    const on=Math.sin(G.t*5+i*1.3)>-0.3; ctx.fillStyle=on?cols[i%cols.length]:'#555'; ctx.beginPath(); ctx.arc(xx,yy,headH*0.055,0,TAU); ctx.fill(); }
+  // 꼭대기 별
+  const top=base-Ht*0.85*layers[2][0]-Ht*layers[2][2]-bob, r=headH*0.16, tw=1+0.12*Math.sin(G.t*6);
+  ctx.fillStyle='#ffd84a'; ctx.strokeStyle='#a07a10'; ctx.lineWidth=1.5; ctx.beginPath();
+  for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=(k%2?r*0.45:r)*tw; ctx.lineTo(x+Math.cos(a)*rr,top+Math.sin(a)*rr); } ctx.closePath(); ctx.fill(); ctx.stroke();
+  // 트리 한가운데 미셸 네 얼굴
+  const fh=headH*0.72, fw=fh*img.width/img.height, fyc=base-Ht*0.36-bob;
+  ctx.save(); ctx.translate(x,fyc); ctx.scale(face*(ch.flip?-1:1),1); ctx.drawImage(img,-fw/2,-fh/2,fw,fh); ctx.restore();
+  if(flash>0){ ctx.globalAlpha=0.55; tri('#ffffff'); ctx.save(); ctx.translate(x,fyc); ctx.scale(face*(ch.flip?-1:1),1); ctx.drawImage(ch.imgW,-fw/2,-fh/2,fw,fh); ctx.restore(); ctx.globalAlpha=1; }
+}
+function drawAntlers(x,y,s,dir){   // 🦌 순록 뿔
+  ctx.strokeStyle='#7a4a1a'; ctx.lineWidth=Math.max(2,s*0.12); ctx.lineCap='round';
+  for(const k of [-1,1]){ const bx=x+k*s*0.18; ctx.beginPath(); ctx.moveTo(bx,y); ctx.lineTo(bx+k*s*0.3,y-s*0.7); ctx.moveTo(bx+k*s*0.13,y-s*0.3); ctx.lineTo(bx+k*s*0.45,y-s*0.42); ctx.moveTo(bx+k*s*0.22,y-s*0.5); ctx.lineTo(bx+k*s*0.08,y-s*0.85); ctx.stroke(); }
+}
 // 🎃 메테르니히의 마녀 모자 (쓰고 있는 것 = 날아가는 것 = 아이콘, 전부 같은 모양)
 function drawWitchHat(cx,hy,bwid,hH){
   ctx.fillStyle='#2a1238'; ctx.strokeStyle='#120818'; ctx.lineWidth=2;
@@ -1652,6 +1927,21 @@ function drawBG(cx,cy){
   for(let x=x0;x<=x1;x++) for(let y=y0;y<=y1;y++){
     const h=((x*73856093)^(y*19349663))>>>0, m=h%23;
     const px=x*s+(h>>>8)%50, py=y*s+(h>>>16)%50;
+    if(NY){   // 🎆 바닥에 떨어진 색종이 / 반짝이 / 작은 금별
+      if(m===0||m===3){ ctx.save(); ctx.translate(px,py); ctx.rotate((h%628)/100); ctx.fillStyle=T.deco[h%3]; ctx.fillRect(-4,-2,8,4); ctx.restore(); }
+      else if(m===1){ ctx.fillStyle=T.deco[(h>>3)%3]; ctx.beginPath(); ctx.arc(px,py,2.2,0,TAU); ctx.fill(); ctx.fillStyle=T.deco[(h>>5)%3]; ctx.fillRect(px+6,py-3,3,6); }
+      else if(m===2){ const a=0.4+0.5*Math.abs(Math.sin(G.t*2+h)); ctx.fillStyle=`rgba(255,230,140,${a.toFixed(2)})`; ctx.beginPath();
+        for(let k=0;k<8;k++){ const an=k*Math.PI/4, rr=k%2?1.5:4; ctx.lineTo(px+Math.cos(an)*rr,py+Math.sin(an)*rr); } ctx.closePath(); ctx.fill(); }
+      continue;
+    }
+    if(XM){   // 🎄 작은 전나무 / 눈더미 / 빨간 열매
+      if(m===0){ ctx.fillStyle=T.deco[0]; for(let k=0;k<3;k++){ ctx.beginPath(); ctx.moveTo(px,py-14+k*5); ctx.lineTo(px-7+k*0.5-k*-1.5,py-4+k*5); ctx.lineTo(px+7-k*0.5+k*-1.5,py-4+k*5); ctx.closePath(); ctx.fill(); }
+        ctx.fillStyle='#fff'; ctx.beginPath(); ctx.moveTo(px,py-14); ctx.lineTo(px-3,py-9); ctx.lineTo(px+3,py-9); ctx.closePath(); ctx.fill();
+        ctx.fillStyle='#6a4a2a'; ctx.fillRect(px-1.5,py+9,3,4); }
+      else if(m===1){ ctx.fillStyle='rgba(120,150,200,.35)'; ctx.beginPath(); ctx.ellipse(px+1,py+2,11,5,0,0,TAU); ctx.fill(); ctx.fillStyle=T.deco[1]; ctx.beginPath(); ctx.ellipse(px,py,10,5,0,Math.PI,TAU); ctx.ellipse(px,py,10,2,0,0,Math.PI); ctx.fill(); }
+      else if(m===2){ ctx.fillStyle='#2f7a3a'; ctx.beginPath(); ctx.ellipse(px-3,py,3,1.6,-0.5,0,TAU); ctx.ellipse(px+3,py,3,1.6,0.5,0,TAU); ctx.fill(); ctx.fillStyle=T.deco[2]; ctx.beginPath(); ctx.arc(px,py-1,1.8,0,TAU); ctx.arc(px+2,py+1,1.8,0,TAU); ctx.fill(); }
+      continue;
+    }
     if(HW){   // 🎃 호박 / 묘비 / 도깨비불
       if(m===1){ ctx.fillStyle=T.deco[1]; ctx.beginPath(); ctx.moveTo(px-7,py+6); ctx.lineTo(px-7,py-4); ctx.arc(px,py-4,7,Math.PI,0); ctx.lineTo(px+7,py+6); ctx.closePath(); ctx.fill();
         ctx.fillStyle='rgba(0,0,0,.35)'; ctx.font='bold 5px sans-serif'; ctx.textAlign='center'; ctx.fillText('RIP',px,py-2); }
@@ -1680,10 +1970,21 @@ function drawChar(kind,x,y,headH,face,walk,moving,flash){
     ctx.save(); ctx.translate(x,foot); ctx.rotate(moving?Math.sin(walk*0.4)*0.07:0); ctx.scale(face*(ch.flip?-1:1),1);
     ctx.drawImage(img,-Ws/2,-Hs,Ws,Hs);
     if(flash>0){ ctx.globalAlpha=0.6; ctx.drawImage(ch.imgW,-Ws/2,-Hs,Ws,Hs); ctx.globalAlpha=1; }
+    if(NY){   // 🐐 2027 정미년: 나폴레옹의 말이 양띠가 됨 (양 뿔 + 염소수염)
+      drawGoatHorns(-Ws*0.11,-Hs*0.83,Hs*0.18);
+      ctx.fillStyle='#f0e8d8'; ctx.strokeStyle='#a09070'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(-Ws*0.2,-Hs*0.74); ctx.lineTo(-Ws*0.22,-Hs*0.66); ctx.lineTo(-Ws*0.16,-Hs*0.72); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    if(XM){   // 🦌 나폴레옹의 말 → 루돌프 (뿔 + 빛나는 빨간 코)
+      drawAntlers(-Ws*0.11,-Hs*0.84,Hs*0.2,1);
+      const g=0.6+0.4*Math.sin(G.t*6); ctx.fillStyle=`rgba(255,60,60,${(0.35*g).toFixed(2)})`; ctx.beginPath(); ctx.arc(-Ws*0.19,-Hs*0.765,Hs*0.045,0,TAU); ctx.fill();
+      ctx.fillStyle='#ff2020'; ctx.beginPath(); ctx.arc(-Ws*0.19,-Hs*0.765,Hs*0.022,0,TAU); ctx.fill();
+    }
     ctx.restore();
     if(HW){ for(let i=0;i<4;i++){ const a=G.t*1.8+i*TAU/4; drawBat(x+Math.cos(a)*Ws*0.55,foot-Hs*0.55+Math.sin(a)*Hs*0.35,headH*0.16,G.t*14+i); } }   // 🦇 드라큘라 나폴레옹
     return;
   }
+  if(XM && kind==='ney'){ drawNeyTree(x,y,headH,face,walk,moving,flash,img,ch); return; }   // 🎄 미셸 네 = 걸어다니는 크리스마스 트리
+  if(NY && kind==='ney'){ drawNeyBell(x,y,headH,face,walk,moving,flash,img,ch); return; }   // 🎆 미셸 네 = 제야의 종
   if(HW && kind==='ney' && !drawChar.big){   // 🎃 목 없는 기사는 머리가 없어 작아 보이니 몸 전체를 1.8배로
     const foot=y+headH*0.73; ctx.save(); ctx.translate(x,foot); ctx.scale(1.8,1.8); ctx.translate(-x,-foot);
     drawChar.big=true; drawChar(kind,x,y,headH,face,walk,moving,flash); drawChar.big=false; ctx.restore(); return;
@@ -1719,6 +2020,15 @@ function drawChar(kind,x,y,headH,face,walk,moving,flash){
   ctx.drawImage(img,-hw/2,-headH/2,hw,headH);
   if(flash>0){ ctx.globalAlpha=0.6; ctx.drawImage(ch.imgW,-hw/2,-headH/2,hw,headH); ctx.globalAlpha=1; }
   if(HW && kind==='metternich') drawWitchHat(0,-headH*0.36,hw*0.95,headH);   // 🎃 마녀 모자
+  if(XM && (kind==='metternich'||kind==='ney')) drawSantaHat(0,-headH*0.34,hw*0.95,headH);   // 🎄 산타 모자
+  if(NY && kind==='metternich') drawPartyHat(0,-headH*0.36,hw*0.95,headH);   // 🎆 고깔모자
+  if(XM && kind==='ney'){   // 🎅 산타 수염
+    ctx.fillStyle='#fff'; ctx.strokeStyle='#c8d4e0'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(-hw*0.36,headH*0.02);
+    ctx.quadraticCurveTo(-hw*0.42,headH*0.45,0,headH*0.58); ctx.quadraticCurveTo(hw*0.42,headH*0.45,hw*0.36,headH*0.02);
+    ctx.quadraticCurveTo(hw*0.15,headH*0.2,0,headH*0.16); ctx.quadraticCurveTo(-hw*0.15,headH*0.2,-hw*0.36,headH*0.02); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-hw*0.1,headH*0.14,hw*0.13,headH*0.04,0.3,0,TAU); ctx.ellipse(hw*0.1,headH*0.14,hw*0.13,headH*0.04,-0.3,0,TAU); ctx.fill();   // 콧수염
+  }
   ctx.restore();
 }
 function drawSoldier(e){
@@ -1732,6 +2042,8 @@ function drawSoldier(e){
     ctx.beginPath(); ctx.ellipse(r*1.1,r*0.05,r*0.35,r*0.25,-0.5,0,TAU); ctx.fill(); ctx.stroke();
     ctx.strokeStyle='#2a1a0a'; ctx.lineWidth=3; ctx.beginPath();
     ctx.moveTo(-r*0.7,r*0.8); ctx.lineTo(-r*0.7+sw,r*1.1); ctx.moveTo(r*0.7,r*0.8); ctx.lineTo(r*0.7-sw,r*1.1); ctx.stroke();
+    if(XM){ drawAntlers(r*1.15,-r*0.12,r*0.8,1); ctx.fillStyle='#ff2020'; ctx.beginPath(); ctx.arc(r*1.42,r*0.12,r*0.12,0,TAU); ctx.fill(); }   // 🦌 순록 기병
+    if(NY) drawGoatHorns(r*1.12,-r*0.12,r*0.7);   // 🐐 양띠 기병
   } else {
     ctx.strokeStyle='#222'; ctx.lineWidth=3; ctx.beginPath();
     ctx.moveTo(-r*0.25,r*0.5); ctx.lineTo(-r*0.25+sw,r*1.0); ctx.moveTo(r*0.25,r*0.5); ctx.lineTo(r*0.25-sw,r*1.0); ctx.stroke();
@@ -1750,12 +2062,27 @@ function drawSoldier(e){
   if(t==='oldguard'||t==='grenadier'){ ctx.fillRect(r*0.02,hy+r*0.12,r*0.36,r*0.07); } // 콧수염
   // 모자
   ctx.fillStyle='#111';
-  if(t==='fusilier'||t==='artillery'){ ctx.fillRect(-r*0.35,hy-r*0.85,r*0.7,r*0.5); ctx.fillStyle='#d22'; ctx.fillRect(-r*0.08,hy-r*1.15,r*0.16,r*0.32); }
+  if((t==='fusilier'||t==='artillery') && NY){   // 🎆 고깔모자 쓴 병사
+    const col=['#4a6aff','#ff4a8a','#2a9a5a','#ff8a1a'][Math.abs(Math.floor(e.x*7+e.y*3))%4]; ctx.fillStyle=col;
+    ctx.beginPath(); ctx.moveTo(-r*0.35,hy-r*0.3); ctx.lineTo(r*0.02,hy-r*1.25); ctx.lineTo(r*0.35,hy-r*0.3); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#ffd84a'; ctx.beginPath(); ctx.arc(r*0.02,hy-r*1.25,r*0.12,0,TAU); ctx.fill(); ctx.fillRect(-r*0.25,hy-r*0.62,r*0.5,r*0.1); }
+  else if((t==='fusilier'||t==='artillery') && XM){   // 🎄 산타 모자 쓴 병사
+    ctx.fillStyle='#d42a2a'; ctx.beginPath(); ctx.moveTo(-r*0.4,hy-r*0.3); ctx.quadraticCurveTo(-r*0.1,hy-r*1.3,r*0.45,hy-r*0.95); ctx.lineTo(r*0.4,hy-r*0.3); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.fillRect(-r*0.45,hy-r*0.42,r*0.9,r*0.18); ctx.beginPath(); ctx.arc(r*0.45,hy-r*0.95,r*0.14,0,TAU); ctx.fill(); }
+  else if(t==='fusilier'||t==='artillery'){ ctx.fillRect(-r*0.35,hy-r*0.85,r*0.7,r*0.5); ctx.fillStyle='#d22'; ctx.fillRect(-r*0.08,hy-r*1.15,r*0.16,r*0.32); }
   else if(t==='baguette'){ ctx.beginPath(); ctx.ellipse(-r*0.05,hy-r*0.35,r*0.5,r*0.18,-0.2,0,TAU); ctx.fill();
     if(HW) drawPumpkin(r*0.75,by+r*0.25+Math.sin(e.walk)*r*0.1,r*0.42,0);   // 🎃 바게트 대신 호박
+    else if(NY){ ctx.save(); ctx.translate(r*0.6,by+r*0.15); ctx.rotate(-0.4+Math.sin(e.walk)*0.3);   // 🎆 바게트 대신 반짝이는 불꽃 막대
+      ctx.strokeStyle='#888'; ctx.lineWidth=r*0.08; ctx.beginPath(); ctx.moveTo(0,r*0.4); ctx.lineTo(0,-r*0.6); ctx.stroke();
+      for(let k=0;k<6;k++){ const an=G.t*8+k; ctx.strokeStyle=['#ffd84a','#ffffff','#ff8a1a'][k%3]; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(0,-r*0.6); ctx.lineTo(Math.cos(an)*r*0.35,-r*0.6+Math.sin(an)*r*0.35); ctx.stroke(); }
+      ctx.restore(); }
+    else if(XM){ ctx.save(); ctx.translate(r*0.6,by+r*0.2); ctx.rotate(-0.5+Math.sin(e.walk)*0.4); ctx.lineCap='round';   // 🎄 바게트 대신 지팡이사탕
+      ctx.beginPath(); ctx.moveTo(0,r*0.4); ctx.lineTo(0,-r*0.6); ctx.arc(r*0.22,-r*0.6,r*0.22,Math.PI,0); ctx.strokeStyle='#fff'; ctx.lineWidth=r*0.2; ctx.stroke();
+      ctx.strokeStyle='#d42a2a'; ctx.setLineDash([r*0.15,r*0.15]); ctx.stroke(); ctx.setLineDash([]); ctx.restore(); }
     else { ctx.fillStyle='#d9a45a'; ctx.strokeStyle='#8a5a2a'; ctx.save(); ctx.translate(r*0.55,by+r*0.2); ctx.rotate(-0.9+Math.sin(e.walk)*0.4);
     ctx.beginPath(); ctx.ellipse(r*0.6,0,r*0.75,r*0.14,0,0,TAU); ctx.fill(); ctx.stroke(); ctx.restore(); } }
   else if(t==='grenadier'||t==='oldguard'){ ctx.beginPath(); ctx.ellipse(0,hy-r*0.65,r*0.42,r*0.6,0,0,TAU); ctx.fill();
+    if(XM){ ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(0,hy-r*1.1,r*0.36,r*0.18,0,0,TAU); ctx.fill(); ctx.fillStyle='#111'; }   // 🎄 모자 위에 쌓인 눈
     if(t==='oldguard'){ ctx.fillStyle='#e8c34a'; ctx.fillRect(-r*0.3,hy-r*0.45,r*0.6,r*0.08); ctx.fillStyle='#d22'; ctx.fillRect(r*0.3,hy-r*1.1,r*0.1,r*0.4); } }
   else if(t==='cuirassier'){ ctx.fillStyle='#c8ccd4'; ctx.beginPath(); ctx.arc(0,hy-r*0.2,r*0.44,Math.PI,0); ctx.fill(); ctx.fillStyle='#111'; ctx.fillRect(-r*0.05,hy-r*0.95,r*0.1,r*0.5); ctx.beginPath(); ctx.moveTo(0,hy-r*0.9); ctx.quadraticCurveTo(-r*0.9,hy-r*0.6,-r*0.6,hy+r*0.2); ctx.lineWidth=3; ctx.strokeStyle='#111'; ctx.stroke(); }
   if(t==='artillery'){ ctx.fillStyle='#333'; ctx.fillRect(-r*1.2,r*0.3,r*1.1,r*0.3); ctx.fillStyle='#6a4a2a'; ctx.beginPath(); ctx.arc(-r*0.7,r*0.7,r*0.28,0,TAU); ctx.fill(); }
@@ -1793,6 +2120,17 @@ function draw(){
   // 은화
   for(const g of G.gems){ if(!inView(g.x,g.y)) continue;
     const r=g.v>=8?7:g.v>=3?5.5:4.5;
+    if(NY){   // 🪙 복전 (동전·은전·금전)
+      const col=g.v>=8?['#f2c230','#8a6a10']:g.v>=3?['#d8dde8','#7a8090']:['#d08a4a','#7a4a1a'], rr=r*1.1;
+      ctx.fillStyle=col[0]; ctx.strokeStyle=col[1]; ctx.lineWidth=1.3; ctx.beginPath(); ctx.arc(g.x,g.y,rr,0,TAU); ctx.fill(); ctx.stroke();
+      ctx.strokeRect(g.x-rr*0.3,g.y-rr*0.3,rr*0.6,rr*0.6); continue;    // 엽전 네모 구멍
+    }
+    if(XM){   // 🎄 크리스마스 오너먼트 (값에 따라 색)
+      const col=g.v>=8?'#f2c230':g.v>=3?'#2f8a3a':'#d42a2a', rr=r*1.05;
+      ctx.fillStyle=col; ctx.strokeStyle='#3a2a10'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(g.x,g.y,rr,0,TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(g.x-rr*0.35,g.y-rr*0.35,rr*0.3,0,TAU); ctx.fill();
+      ctx.fillStyle='#c8c8c8'; ctx.fillRect(g.x-rr*0.35,g.y-rr*1.3,rr*0.7,rr*0.4); continue;
+    }
     if(HW){   // 🍬 캔디콘
       const s=r*1.6; ctx.save(); ctx.translate(g.x,g.y);
       ctx.beginPath(); ctx.moveTo(-s*0.6,-s*0.5); ctx.lineTo(s*0.6,-s*0.5); ctx.lineTo(0,s*0.8); ctx.closePath(); ctx.save(); ctx.clip();
@@ -1801,7 +2139,7 @@ function draw(){
     } ctx.fillStyle=g.v>=8?'#f0c030':g.v>=3?'#50c070':'#b8c8e0'; ctx.strokeStyle='#333'; ctx.lineWidth=1.5;
     ctx.beginPath(); ctx.arc(g.x,g.y,r,0,TAU); ctx.fill(); ctx.stroke(); }
   ctx.font='26px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  for(const it of G.items){ const bob=Math.sin(G.t*4)*3; ctx.fillText(it.kind==='cake'?(HW?'🥧':'🍰'):'📋',it.x,it.y+bob); }
+  for(const it of G.items){ const bob=Math.sin(G.t*4)*3; ctx.fillText(it.kind==='cake'?(HW?'🥧':XM?'🎂':NY?'🍲':'🍰'):'📋',it.x,it.y+bob); }
 
   // 캐릭터들 (y 정렬)
   const list=G.enemies.filter(e=>!e.hidden && inView(e.x,e.y,150)); list.push(P);
@@ -1834,9 +2172,10 @@ function draw(){
     ctx.lineWidth=3; ctx.strokeStyle='#000'; ctx.strokeText(t.s,t.x,t.y); ctx.fillStyle=t.col; ctx.fillText(t.s,t.x,t.y); }
   ctx.globalAlpha=1;
   // 말풍선
-  for(const b of G.bubbles){ const e=b.ent; if(e.hidden) continue; const hh=e===P?64:(e.boss?headSize(e)*(CHARS[e.type].full&&CHARS[e.type].img?1.5:(HW&&e.type==='ney'?1.4:1)):40); drawBubble(e.x,e.y-hh*0.8,b.text); }
+  for(const b of G.bubbles){ const e=b.ent; if(e.hidden) continue; const hh=e===P?64:(e.boss?headSize(e)*(CHARS[e.type].full&&CHARS[e.type].img?1.5:(HW&&e.type==='ney'?1.4:XM&&e.type==='ney'?2.35:NY&&e.type==='ney'?2.1:1)):40); drawBubble(e.x,e.y-hh*0.8,b.text); }
   ctx.restore();
   drawVignette();
+  if(XM) drawSnowfall(G.bgc&&G.bgc.key!=='base'?0.55:0.35);
   drawHUD();
   drawJoystick();
 }
@@ -1902,6 +2241,21 @@ function drawHUD(){
   if(DBG.on){ ctx.fillStyle='#ff0'; ctx.textAlign='left'; ctx.font='bold 12px sans-serif'; ctx.fillText(G.god?'DEBUG · GOD MODE':'DEBUG',14,W<600?124:78); }
 }
 
+const FIREWORKS=[];
+function drawFireworks(rate){   // 🎆 타이틀 화면 전용 불꽃놀이
+  if(Math.random()<rate){ const x=rand(W*0.08,W*0.92), y=rand(H*0.08,H*0.5), col=['#ffd84a','#ff4a8a','#4ad0ff','#7ae07a','#ffffff'][rint(0,4)];
+    for(let i=0;i<46;i++){ const a=i/46*TAU, sp=rand(90,190); FIREWORKS.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1.3,col}); } }
+  for(let i=FIREWORKS.length-1;i>=0;i--){ const f=FIREWORKS[i]; f.x+=f.vx/60; f.y+=f.vy/60; f.vy+=60/60; f.vx*=0.985; f.life-=1/60;
+    if(f.life<=0){ FIREWORKS.splice(i,1); continue; } ctx.globalAlpha=Math.min(1,f.life); ctx.fillStyle=f.col; ctx.beginPath(); ctx.arc(f.x,f.y,2.6,0,TAU); ctx.fill(); }
+  ctx.globalAlpha=1;
+}
+const SNOW=[];
+function drawSnowfall(alpha){   // 🎄 화면 위로 천천히 내리는 눈 (아주 옅게)
+  if(!SNOW.length) for(let i=0;i<70;i++) SNOW.push({x:Math.random(),y:Math.random(),s:rand(1.2,3),v:rand(0.03,0.08),ph:Math.random()*6});
+  ctx.fillStyle=`rgba(255,255,255,${alpha})`;
+  for(const f of SNOW){ f.y+=f.v/60; f.ph+=0.02; if(f.y>1.02){ f.y=-0.02; f.x=Math.random(); }
+    ctx.beginPath(); ctx.arc((f.x+Math.sin(f.ph)*0.01)*W,f.y*H,f.s,0,TAU); ctx.fill(); }
+}
 const BATS=[];
 function drawBatFlock(){
   if(Math.random()<0.008 && BATS.length<10){ const dir=Math.random()<0.5?1:-1, y=rand(H*0.1,H*0.7);
@@ -1910,7 +2264,18 @@ function drawBatFlock(){
 }
 function drawTitleBG(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  ctx.fillStyle=HW?'#1c1028':'#d9c89a'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=HW?'#1c1028':XM?'#13223e':NY?'#1c2458':'#d9c89a'; ctx.fillRect(0,0,W,H);
+  if(NY){   // 🎆 밤하늘 + 도시 실루엣 + 2027
+    ctx.fillStyle='rgba(255,215,110,.12)'; ctx.font=`bold ${Math.round(Math.min(W,H)*0.28)}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('2027',W/2,H*0.8);
+    ctx.fillStyle='#0a0c20'; for(let i=0;i<14;i++){ const bw=W/14, bh=H*(0.08+((i*37)%10)/80); ctx.fillRect(i*bw,H-bh,bw+1,bh); }
+    drawFireworks(0.06);
+  }
+  if(XM){   // 🎄 눈 오는 밤: 별 + 눈 덮인 언덕 + 전나무
+    for(let i=0;i<40;i++){ ctx.fillStyle=`rgba(255,255,230,${(0.3+0.4*Math.abs(Math.sin(performance.now()/900+i))).toFixed(2)})`; ctx.fillRect((i*197)%W,(i*83)%(H*0.6),2,2); }
+    ctx.fillStyle='#eef4fb'; ctx.beginPath(); ctx.moveTo(0,H); ctx.lineTo(0,H*0.86); ctx.quadraticCurveTo(W*0.3,H*0.78,W*0.55,H*0.86); ctx.quadraticCurveTo(W*0.8,H*0.93,W,H*0.84); ctx.lineTo(W,H); ctx.fill();
+    for(let i=0;i<7;i++){ const tx=(i*163+40)%W, ty=H*0.88, sz=22+(i%3)*8; ctx.fillStyle='#1f5a2a';
+      for(let k=0;k<3;k++){ ctx.beginPath(); ctx.moveTo(tx,ty-sz*1.6+k*sz*0.4); ctx.lineTo(tx-sz*0.55+k*0.0,ty-sz*0.7+k*sz*0.4); ctx.lineTo(tx+sz*0.55,ty-sz*0.7+k*sz*0.4); ctx.closePath(); ctx.fill(); } }
+  }
   if(HW){ ctx.fillStyle='rgba(255,240,200,.85)'; ctx.beginPath(); ctx.arc(W*0.82,H*0.18,Math.min(W,H)*0.08,0,TAU); ctx.fill();
     ctx.fillStyle='#1c1028'; ctx.beginPath(); ctx.arc(W*0.82+Math.min(W,H)*0.035,H*0.18-Math.min(W,H)*0.02,Math.min(W,H)*0.075,0,TAU); ctx.fill();   // 초승달
     for(let i=0;i<8;i++) drawPumpkin((i*173)%W, H-20-(i%3)*14, 12+(i%3)*4, 0); }
@@ -1920,6 +2285,7 @@ function drawTitleBG(){
     ctx.globalAlpha=0.25; ctx.save(); ctx.translate(x,y); ctx.rotate(Math.sin(t+i)*0.3); ctx.drawImage(im,-30,-32,60*im.width/im.height,64); ctx.restore(); }
   ctx.globalAlpha=1;
   if(HW) drawBatFlock();
+  if(XM) drawSnowfall(0.8);
 }
 
 /* =========================================================
